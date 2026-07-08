@@ -210,13 +210,20 @@ public class PengajuanMasukActivity extends AppCompatActivity {
             return;
         }
 
-        // Check if there's any session not finished
+        // Check if there's any session not finished or rejected
         boolean hasActiveSession = false;
+        boolean hasRejectedSession = false;
         for (SesiModel s : sesiList) {
-            if (s.getStatus().equals("Dikerjakan Mahasiswa") || s.getStatus().equals("Menunggu Persetujuan")) {
+            if (s.getStatus().equals("Ditolak")) {
+                hasRejectedSession = true;
+            } else if (s.getStatus().equals("Dikerjakan Mahasiswa") || s.getStatus().equals("Menunggu Persetujuan")) {
                 hasActiveSession = true;
-                break;
             }
+        }
+
+        if (hasRejectedSession) {
+            Toast.makeText(this, "Tidak dapat menambah tugas baru. Mahasiswa harus mengajukan ulang tugas yang ditolak.", Toast.LENGTH_LONG).show();
+            return;
         }
 
         if (hasActiveSession) {
